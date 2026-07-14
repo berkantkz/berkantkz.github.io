@@ -9,10 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: send message to telegram channel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.BERKANTKZBOT }}
         run: |
           POST_JSON=$(curl -s https://berkantkz.github.io/blog/feed.json | jq '.[0]')
           POSTED=$(echo "$POST_JSON" | jq -r '.posted')
-    
+      
           if [ "$POSTED" = "true" ]; then
             echo "posting to telegram"
             NAME=$(echo "$POST_JSON" | jq -r '.name')
@@ -20,16 +22,15 @@ jobs:
             DATE=$(echo "$POST_JSON" | jq -r '.date')
             SONG=$(echo "$POST_JSON" | jq -r '.song')
             CONTENT=$(echo "$POST_JSON" | jq -r '.content')
-    
+      
             MESSAGE="$URL - ${DATE}"
-    
             if [ -n "$SONG" ] && [ "$SONG" != "null" ]; then
               MESSAGE="$MESSAGE"$'\n'"https://open.spotify.com/track/$SONG"
             fi
-    
             MESSAGE="$MESSAGE"$'\n\n'"$CONTENT"
-    
-            curl -s -X POST "https://api.telegram.org/bot/{{secrets.BERKANTKZBOT }}/sendMessage" \
+      
+            # use env variable TELEGRAM_BOT_TOKEN set from the secret
+            curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
               -d "chat_id=@u_berkantkz" \
               -d "parse_mode=markdown" \
               --data-urlencode "text=$MESSAGE"
