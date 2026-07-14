@@ -1,2 +1,5 @@
 markdown: kramdown
-permalink: /blog/p/:slug/
+domain: berkantkz.github.io
+url: https://berkantkz.github.io
+baseurl: /blog/
+permalink: /p/:slug/
