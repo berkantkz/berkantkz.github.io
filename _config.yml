@@ -2,4 +2,4 @@ markdown: kramdown
 domain: berkantkz.github.io
 url: https://berkantkz.github.io
 baseurl: /blog/
-permalink: /p/:slug/
+permalink: p/:slug/
