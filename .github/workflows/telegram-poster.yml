@@ -8,13 +8,13 @@ jobs:
     if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: send message to telegram channel
+        - name: send message to telegram channel
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.BERKANTKZBOT }}
         run: |
           POST_JSON=$(curl -s https://berkantkz.github.io/blog/feed.json | jq '.[0]')
           POSTED=$(echo "$POST_JSON" | jq -r '.posted')
-      
+
           if [ "$POSTED" = "true" ]; then
             echo "posting to telegram"
             NAME=$(echo "$POST_JSON" | jq -r '.name')
@@ -22,17 +22,28 @@ jobs:
             DATE=$(echo "$POST_JSON" | jq -r '.date')
             SONG=$(echo "$POST_JSON" | jq -r '.song')
             CONTENT=$(echo "$POST_JSON" | jq -r '.content')
-      
+
+            # truncate content to 100 characters (add "..." if truncated)
+            MAX=100
+            if [ ${#CONTENT} -gt $MAX ]; then
+              # use cut -c to avoid splitting on spaces; this is a simple character-trim
+              PREVIEW=$(printf '%s' "$CONTENT" | cut -c1-$MAX)
+              PREVIEW="$PREVIEW..."
+            else
+              PREVIEW="$CONTENT"
+            fi
+
             MESSAGE="$URL - ${DATE}"
             if [ -n "$SONG" ] && [ "$SONG" != "null" ]; then
               MESSAGE="$MESSAGE"$'\n'"https://open.spotify.com/track/$SONG"
             fi
-            MESSAGE="$MESSAGE"$'\n\n'"$CONTENT"
-      
-            # use env variable TELEGRAM_BOT_TOKEN set from the secret
+
+            # append preview and the clickable URL (plain URL will be made clickable by Telegram)
+            MESSAGE="$MESSAGE"$'\n\n'"$PREVIEW"$'\n\n'"$URL"
+
+            # send to Telegram (message is URL-encoded, secret is masked in logs)
             curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
               -d "chat_id=@u_berkantkz" \
-              -d "parse_mode=markdown" \
               --data-urlencode "text=$MESSAGE"
           else
             echo "nothing to post"
