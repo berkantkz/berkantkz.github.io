@@ -1,6 +1,7 @@
 ﻿---
 title: Claw's Rajin Blaze 12000 DPI Mouse Değerlendirme & İnceleme
 layout: post
+posted: true
 ---
 
 # Claw's Rajin Blaze 12000 DPI Mouse Değerlendirme & İnceleme
@@ -9,7 +10,7 @@ Bu yazıyı henüz bugün (13.07.2026 Pazartesi) satın aldığım konuya ilişk
 
 Öncelikle bu fareyi üstün performans ve kalite beklentisi ile almadım. Son zamanlarda f/p denilen türde kablosuz fare bakınıyordum. Bugün Amazon Depo'da **ikinci el - yeni gibi** etiketi ile denk geldi. Fiyatı da (₺521,55) uygun olunca şans vermek istedim.
 
-# Temel Özellikler
+## Temel Özellikler
 
 Konuya öncelikle cihazın teknik özelliklerinden bahsederek başlamak istiyorum. Yorumlarımı bu özellikler üzerinden ilerleteceğim. Üretici (veya ithalatçı) [resmi web sitesi](https://claw-s.com/claws-rajin-blaze-cift-modlu-kablosuz-12000-dpi-rgb-sarj-standli-makro-yazilimli-kablosuz-gaming-mouse-siyah-2.4-ghz-kablosuz-bluetooth)nde pek ayrıntılı bilgilere yer vermemişler. Yalnızca temel özelliklerden bahsedilmiş. Bunlardan bazıları:
 
