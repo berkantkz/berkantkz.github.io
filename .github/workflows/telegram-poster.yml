@@ -3,7 +3,7 @@ name: telegram-poster
 on:
   push:
     paths:
-      - '_posts/'
+      - '_posts/**'
     
 
 jobs:
