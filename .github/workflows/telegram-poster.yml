@@ -23,27 +23,22 @@ jobs:
             SONG=$(echo "$POST_JSON" | jq -r '.song')
             CONTENT=$(echo "$POST_JSON" | jq -r '.content')
 
-            # truncate content to 100 characters (add "..." if truncated)
-            MAX=100
-            if [ ${#CONTENT} -gt $MAX ]; then
-              # use cut -c to avoid splitting on spaces; this is a simple character-trim
+            # truncate content to 30 characters, append "..." if truncated
+            MAX=30
+            if [ "$(printf '%s' "$CONTENT" | wc -m)" -gt "$MAX" ]; then
               PREVIEW=$(printf '%s' "$CONTENT" | cut -c1-$MAX)
               PREVIEW="$PREVIEW..."
             else
               PREVIEW="$CONTENT"
             fi
 
-            MESSAGE="$URL - ${DATE}"
-            if [ -n "$SONG" ] && [ "$SONG" != "null" ]; then
-              MESSAGE="$MESSAGE"$'\n'"https://open.spotify.com/track/$SONG"
-            fi
+            # compose markdown message: [*title*](postUrl) then truncated content
+            MESSAGE="[*${NAME}*](${URL})"$'\n\n'"${PREVIEW}"
 
-            # append preview and the clickable URL (plain URL will be made clickable by Telegram)
-            MESSAGE="$MESSAGE"$'\n\n'"$PREVIEW"$'\n\n'"$URL"
-
-            # send to Telegram (message is URL-encoded, secret is masked in logs)
+            # send to Telegram using Markdown parse mode
             curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
               -d "chat_id=@u_berkantkz" \
+              -d "parse_mode=Markdown" \
               --data-urlencode "text=$MESSAGE"
           else
             echo "nothing to post"
