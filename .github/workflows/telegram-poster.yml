@@ -8,7 +8,7 @@ jobs:
     if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     steps:
-        - name: send message to telegram channel
+      - name: send message to telegram channel
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.BERKANTKZBOT }}
         run: |
