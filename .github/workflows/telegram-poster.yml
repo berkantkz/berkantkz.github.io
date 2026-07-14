@@ -1,28 +1,38 @@
 name: telegram-poster
 
 on:
-  push:
-    paths:
-      - '_posts/**'
-    
+  deployment_status:
 
 jobs:
   build:
+    if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository content
-        uses: actions/checkout@v2
-
-      - name: Setup Python Version
-        uses: actions/setup-python@v2
-        with:
-          python-version: 3.8 
-
-      - name: Install Python dependencies
-        run: python -m pip install --upgrade pip requests
-
       - name: send message to telegram channel
-        run: python tg_bot.py
-        env:
-          BERKANTKZBOT: ${{ secrets.BERKANTKZBOT }} 
+        run: |
+          POST_JSON=$(curl -s https://berkantkz.github.io/blog/feed.json | jq '.[0]')
+          POSTED=$(echo "$POST_JSON" | jq -r '.posted')
+    
+          if [ "$POSTED" = "true" ]; then
+            echo "posting to telegram"
+            NAME=$(echo "$POST_JSON" | jq -r '.name')
+            URL=$(echo "$POST_JSON" | jq -r '.url')
+            DATE=$(echo "$POST_JSON" | jq -r '.date')
+            SONG=$(echo "$POST_JSON" | jq -r '.song')
+            CONTENT=$(echo "$POST_JSON" | jq -r '.content')
+    
+            MESSAGE="🔗 view-link.cx/InYEhnI4KsQ - ${DATE}"
+    
+            if [ -n "$SONG" ] && [ "$SONG" != "null" ]; then
+              MESSAGE="$MESSAGE"$'\n'"🔗 https://open.spotify.com/track/$SONG"
+            fi
+    
+            MESSAGE="$MESSAGE"$'\n\n'"$CONTENT"
+    
+            curl -s -X POST "🔗 view-link.cx/J1KzkYXSGRP secrets.BERKANTKZBOT }}/sendMessage" \
+              -d "chat_id=@u_berkantkz" \
+              -d "parse_mode=markdown" \
+              --data-urlencode "text=$MESSAGE"
+          else
+            echo "nothing to post"
+          fi
