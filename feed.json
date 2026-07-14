@@ -5,7 +5,7 @@ permalink: /feed.json
 [
     {% for post in site.posts %}{
         "posted": {{ post.posted | jsonify }},
-        "url": "https://berkantkz.github.io{{ post.url }}",
+        "url": "{{ post.url | relative_url }}",
         "name": {{ post.title | jsonify }},
         "date": {{ post.date | date: "%d/%m/%Y" | jsonify }},
         "categories" : [{% for category in post.category %}{{ category | jsonify }}{% if forloop.last == false %},{% endif %}{% endfor %}],
