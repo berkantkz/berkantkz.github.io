@@ -7,41 +7,20 @@ jobs:
   build:
     if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
+
     steps:
+      - name: Checkout repository content
+        uses: actions/checkout@v4
+
+      - name: Setup Python Version
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.12
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip requests
+
       - name: send message to telegram channel
+        run: python tg_bot.py
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.BERKANTKZBOT }}
-          LC_ALL: C.UTF-8
-        run: |
-          POST_JSON=$(curl -s https://berkantkz.github.io/blog/feed.json | jq '.[0]')
-          POSTED=$(echo "$POST_JSON" | jq -r '.posted')
-
-          if [ "$POSTED" = "true" ]; then
-            echo "posting to telegram"
-
-            # Build the message in Python (UTF-8 safe, HTML-unescape, truncate to 30 chars)
-            printf '%s' "$POST_JSON" | python3 - <<'PY'
-            import sys, json, html
-            data = json.load(sys.stdin)
-            name = html.unescape(data.get('name',''))
-            url = data.get('url','')
-            content = html.unescape(data.get('content',''))
-            max_len = 30
-            if len(content) > max_len:
-                preview = content[:max_len] + "..."
-            else:
-                preview = content
-            # Compose as requested: [*title*](postUrl) \n\n truncated content
-            message = f"[*{name}*]({url})\n\n{preview}"
-            with open('/tmp/telegram_message.txt','w', encoding='utf-8') as f:
-                f.write(message)
-            PY
-
-            # send to Telegram using the file (ensures UTF-8 data is sent)
-            curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-              -d "chat_id=@u_berkantkz" \
-              -d "parse_mode=Markdown" \
-              --data-urlencode "text@/tmp/telegram_message.txt"
-          else
-            echo "nothing to post"
-          fi
+          BERKANTKZBOT: ${{ secrets.BERKANTKZBOT }} 
