@@ -43,7 +43,7 @@ Text Domain: blackandwhite
  */
 
 * {
-	outline: none;
+	outline: none !important;
 }
 
 .dark-mode body, .dark-mode div, .dark-mode main, .dark-mode header, .dark-mode footer, .dark-mode article, .dark-mode p, .dark-mode a, .dark-mode h1, .dark-mode h2, .dark-mode h3, .dark-mode h4, .dark-mode h5, .dark-mode h6  {
