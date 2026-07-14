@@ -21,15 +21,15 @@ jobs:
             SONG=$(echo "$POST_JSON" | jq -r '.song')
             CONTENT=$(echo "$POST_JSON" | jq -r '.content')
     
-            MESSAGE="🔗 view-link.cx/InYEhnI4KsQ - ${DATE}"
+            MESSAGE="$URL - ${DATE}"
     
             if [ -n "$SONG" ] && [ "$SONG" != "null" ]; then
-              MESSAGE="$MESSAGE"$'\n'"🔗 https://open.spotify.com/track/$SONG"
+              MESSAGE="$MESSAGE"$'\n'"https://open.spotify.com/track/$SONG"
             fi
     
             MESSAGE="$MESSAGE"$'\n\n'"$CONTENT"
     
-            curl -s -X POST "🔗 view-link.cx/J1KzkYXSGRP secrets.BERKANTKZBOT }}/sendMessage" \
+            curl -s -X POST "https://api.telegram.org/bot/{{secrets.BERKANTKZBOT }}/sendMessage" \
               -d "chat_id=@u_berkantkz" \
               -d "parse_mode=markdown" \
               --data-urlencode "text=$MESSAGE"
