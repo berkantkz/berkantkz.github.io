@@ -118,7 +118,7 @@ Text Domain: blackandwhite
 	border-radius: 10px;
 }
 
-h1,
+h1:not(:first-child),
 h2,
 h3,
 h4,
