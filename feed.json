@@ -10,7 +10,7 @@ permalink: /feed.json
         "date": {{ post.date | date: "%d/%m/%Y" | jsonify }},
         "categories" : [{% for category in post.category %}{{ category | jsonify }}{% if forloop.last == false %},{% endif %}{% endfor %}],
         "song" : {{ post.song | jsonify}},
-        "content": {{ post.content | strip_html | jsonify }}
+        "content": {{ post.content | jsonify }}
     }{% if forloop.last == false %},
     {% endif %}{% endfor %}
 ]
