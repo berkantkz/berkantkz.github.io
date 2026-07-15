@@ -7,25 +7,43 @@
 # work in progress for now.
 #
 
-import requests
-import os
+import os, requests
 
-feed = "https://berkantkz.github.io/feed.json"
+host = "https://berkantkz.github.io"
+baseurl = "https://berkantkz.github.io/blog"
+feed = f"{baseurl}/feed.json"
+print(feed)
 spotify = "https://open.spotify.com/track/"
 
 berkantkzBot = os.environ.get('BERKANTKZBOT')
 
-post = requests.get(feed).json()
+posts = requests.get(feed).json()
+post = posts[0]
 
 message = ''
+message += f"[{post['name']}]({host}{post['url']})\n\n"
+message += f"{post['date']}\n\n"
+if post['song'] :
+    message += f"[spotify]({spotify}{post['song']})\n\n"
+message += f"{post['content']}\n"
+if len(message) > 999:
+    message = message[:999]
+    message += f"...\n\n[devamını okuyayım]({host}{post['url']}"
 
-print("posting to telegram")
-message += '\n[' + post[0]['name'] + '](' + post[0]['url'] + ') - '
-message += '__' + post[0]['date'] + '\n__'
-if post[0]['song'] :
-    message += "\n[spotify](" + spotify + post[0]['song'] + ")\n"
-message += "\n"
-message += post[0]['content']
-print(message)
-url = "https://api.telegram.org/bot" + str(berkantkzBot) + "/sendMessage?chat_id=@u_berkantkz&parse_mode=markdown&text=" + str(message)
-print(requests.post(url))
+requestUrl = f"https://api.telegram.org/bot{berkantkzBot}/sendMessage"
+payload = {
+    "chat_id": "@u_berkantkz",
+    "text": f"{message}",
+    "parse_mode": "markdown",
+    "disable_web_page_preview": True,
+    "disable_notification": False,
+    "reply_to_message_id": 0
+}
+headers = {
+    "User-Agent": "Telegram Bot SDK",
+    "accept": "application/json",
+    "content-type": "application/json"
+}
+
+response = requests.post(requestUrl, json=payload, headers=headers)
+print(response.text)
