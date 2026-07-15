@@ -162,7 +162,7 @@ p {
 
 #single p,
 #page p {
-	margin-bottom: 25px 0 !important;
+	margin: 25px 0 !important;
 }
 
 .page-title {
