@@ -1,26 +1,43 @@
 name: telegram-poster
 
-on:
-  deployment_status:
+on: deployment_status
 
 jobs:
   build:
     if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository content
         uses: actions/checkout@v4
-
+        with:
+          fetch-depth: 0
+    
+      - name: Check if only _posts changed
+        id: posts_check
+        run: |
+          COMMIT_SHA="${{ github.event.deployment_status.deployment.sha }}"
+          FILES="$(git show --name-only --format='' "$COMMIT_SHA")"
+    
+          if echo "$FILES" | grep -qv '^_posts/'; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif echo "$FILES" | grep -q '^_posts/'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+    
       - name: Setup Python Version
+        if: steps.posts_check.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: 3.12
-
+    
       - name: Install Python dependencies
+        if: steps.posts_check.outputs.run == 'true'
         run: python -m pip install --upgrade pip requests
-
+    
       - name: send message to telegram channel
+        if: steps.posts_check.outputs.run == 'true'
         run: python tg_bot.py
         env:
-          BERKANTKZBOT: ${{ secrets.BERKANTKZBOT }} 
+          BERKANTKZBOT: ${{ secrets.BERKANTKZBOT }}
