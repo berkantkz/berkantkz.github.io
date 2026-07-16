@@ -350,7 +350,7 @@ header.entry-header > * {
 }
 
 .entry-content p {
-	font-size: 0.85em;
+	font-size: 1em;
 }
 
 /*
@@ -969,7 +969,7 @@ ul.nav.navbar-nav.navbar-right li:not(:last-child) {
 }
 
 .postpage .entry-content {
-	font-size: 1.6em;
+	font-size: 1em;
 	padding: 25px 0 25px 0 ;
 }
 
