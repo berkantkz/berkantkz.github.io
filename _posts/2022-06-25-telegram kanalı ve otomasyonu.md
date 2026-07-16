@@ -3,7 +3,7 @@ title: telegram kanalım ve otomasyon
 layout: post
 category: 
 song:
-posted: true
+published: false
 ---
 
 selamlar.

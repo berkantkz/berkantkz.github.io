@@ -3,6 +3,7 @@ title: zafer ve kan
 layout: post
 category: 
 song: 60jI0JgMLLj1VggHJVhtRs?si=ac65b3453f9a40b8
+published: false
 ---
 
 tedirgin yaz havasında uğultu
