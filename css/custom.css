@@ -986,6 +986,10 @@ code {
 	color: var(--accent);
 }
 
+tr > td:first-child {
+    text-align: center !important;
+}
+
 th, td {
     border: 1px solid #0004;
     padding: 10px;
