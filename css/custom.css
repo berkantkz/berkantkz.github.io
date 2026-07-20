@@ -988,3 +988,7 @@ th, td {
     border: 1px solid #0004;
     padding: 10px;
 }
+
+summary:after {
+	content: ' ▼ spoyler';
+}

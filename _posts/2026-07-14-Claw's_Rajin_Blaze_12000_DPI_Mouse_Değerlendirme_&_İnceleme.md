@@ -36,11 +36,14 @@ Fare tercihinde en önemli özellik sensördür. Bilgisayarın ve/veya telefonun
 [Şurada](https://www.technopat.net/sosyal/konu/claws-rajin-blaze-rajin-strike-wireless-gaming-mouse-759-tl.3998165/post-29648996) 702035 rumuzlu arkadaşın belirttiği üzere cihazda PAW 3311 sensör var. Bu sensör benim halihazırda kullanmakta olduğu 'kablolu' MSI GM08 faredeki PAW 3519'dan daha üstün. Hem kablosuz hem de daha gelişmiş sensöre sahip. Bu, bu fareyi tercih etmemdeki ilk nedenlerden.
 
 ___{{page.editdate}} ekleme__:
-<details><summary><i>spoyler</i></summary>
+<details>
+<summary></summary>
 
 Resmi satıcı [burada](https://www.hepsiburada.com/claw-s-rajin-blaze-cift-modlu-kablosuz-12000-dpi-rgb-sarj-standli-makro-yazilimli-kablosuz-gaming-mouse-siyah-2-4-ghz-kablosuz-bluetooth-pm-HBC0000B1UDUY) faredeki sensörün ```Instant A825``` olduğunu belirtmiş. Daha önce PAW 3311 olduğu varsayımı üzerinden aşağıdaki tabloyu oluşturmuştum. Instant A825'i de tabloya ekliyorum._
 
-![a825](/assets/img/2026-07-14-Claw's_Rajin_Blaze_12000_DPI_Mouse_Değerlendirme_&_İnceleme-sensor-a825.png)</details>
+![a825](/assets/img/2026-07-14-Claw's_Rajin_Blaze_12000_DPI_Mouse_Değerlendirme_&_İnceleme-sensor-a825.png)
+
+</details>
 
 Şöyle karşılaştırmasını da ekleyeyim fikir verir belki:
 
