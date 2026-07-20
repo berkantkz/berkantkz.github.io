@@ -2,6 +2,7 @@
 title: Claw's Rajin Blaze 12000 DPI Mouse Değerlendirme & İnceleme
 layout: post
 posted: true
+editdate: 20.07.2026
 ---
 
 # Claw's Rajin Blaze 12000 DPI Mouse Değerlendirme & İnceleme
@@ -10,11 +11,14 @@ Bu yazıyı henüz bugün (13.07.2026 Pazartesi) satın aldığım konuya ilişk
 
 Öncelikle bu fareyi üstün performans ve kalite beklentisi ile almadım. Son zamanlarda f/p denilen türde kablosuz fare bakınıyordum. Bugün Amazon Depo'da **ikinci el - yeni gibi** etiketi ile denk geldi. Fiyatı da (₺521,55) uygun olunca şans vermek istedim.
 
+
+___{{page.editdate}} ekleme__: [Amazon](https://www.amazon.com.tr/dp/B0GL7V1C1Y?tag=motodash-21)'da tekrar diğer pazaryerlerine göre daha uygun bir fiyata (₺566) düşmüş. Ben iade edilmiş olarak aldım ama sıfır gibi geldiği için sorun etmedim._
+
 ## Temel Özellikler
 
 Konuya öncelikle cihazın teknik özelliklerinden bahsederek başlamak istiyorum. Yorumlarımı bu özellikler üzerinden ilerleteceğim. Üretici (veya ithalatçı) [resmi web sitesi](https://claw-s.com/claws-rajin-blaze-cift-modlu-kablosuz-12000-dpi-rgb-sarj-standli-makro-yazilimli-kablosuz-gaming-mouse-siyah-2.4-ghz-kablosuz-bluetooth)nde pek ayrıntılı bilgilere yer vermemişler. Yalnızca temel özelliklerden bahsedilmiş. Bunlardan bazıları:
 
-|||
+|özellik|değer|
 -|-
 tip|kablosuz
 mod|çift
@@ -31,15 +35,22 @@ Fare tercihinde en önemli özellik sensördür. Bilgisayarın ve/veya telefonun
 
 [Şurada](https://www.technopat.net/sosyal/konu/claws-rajin-blaze-rajin-strike-wireless-gaming-mouse-759-tl.3998165/post-29648996) 702035 rumuzlu arkadaşın belirttiği üzere cihazda PAW 3311 sensör var. Bu sensör benim halihazırda kullanmakta olduğu 'kablolu' MSI GM08 faredeki PAW 3519'dan daha üstün. Hem kablosuz hem de daha gelişmiş sensöre sahip. Bu, bu fareyi tercih etmemdeki ilk nedenlerden.
 
+___{{page.editdate}} ekleme__:
+<details><summary><i>spoyler</i></summary>
+
+Resmi satıcı [burada](https://www.hepsiburada.com/claw-s-rajin-blaze-cift-modlu-kablosuz-12000-dpi-rgb-sarj-standli-makro-yazilimli-kablosuz-gaming-mouse-siyah-2-4-ghz-kablosuz-bluetooth-pm-HBC0000B1UDUY) faredeki sensörün ```Instant A825``` olduğunu belirtmiş. Daha önce PAW 3311 olduğu varsayımı üzerinden aşağıdaki tabloyu oluşturmuştum. Instant A825'i de tabloya ekliyorum._
+
+![a825](/assets/img/2026-07-14-Claw's_Rajin_Blaze_12000_DPI_Mouse_Değerlendirme_&_İnceleme-sensor-a825.png)</details>
+
 Şöyle karşılaştırmasını da ekleyeyim fikir verir belki:
 
-Özellik | PAW 3311 | PAW 3519
--|-|-
-Klasman | F/P Kablosuz Gaming | Giriş seviye kablolu / ofis işleri
-Maks. DPI | 12000 | 4200
-İzleme Hızı (IPS) | 300 | 48
-Maks. Hızlanma | 35G | 10G
-Rapor (polling) oranı | 1000 hz | 1000 hz
+Özellik | PAW 3311 | PAW 3519 | A825
+-|-|-|-
+Klasman | F/P Kablosuz Gaming | Giriş seviye kablolu / ofis işleri | Giriş seviye oyun
+Maks. DPI | 12000 | 4200 | 12800
+İzleme Hızı (IPS) | 300 | 48 | 60-100
+Maks. Hızlanma | 35G | 10G | 20G
+Rapor (polling) oranı | 1000 hz | 1000 hz | 1000 hz
  
 Şayet bu cihazdaki sensör PAW 3311 değilse bile benim PAW 3519'lu GM08'imden daha üstün bir sensör vardır diye düşünüyorum (yani, öyle umuyorum). 
 
@@ -73,7 +84,7 @@ Kullanım senaryonuza göre kişisel profiller oluşturup kolaylıkla profiller 
 
 ## Dock
 
-Dock bir tip c giriş bir de tip a çıkışa sahip. USB A çıkış dock'u bir portta sabit tutarken porttan feragat etmememiz için eklenmiş - iyi de düşünülmüş.
+Dock bir tip c giriş bir de tip a çıkışa sahip. USB A çıkış dock'u, bir portta sabit tutarken porttan feragat etmememiz için eklenmiş - iyi de düşünülmüş.
 
 Fare dock üzerine güçlü mıknatıslar sayesinde yaklaştırdığınız gibi oturuyor. Dock'u fareyi kaldırdığınızda yukarı kaldırabilecek kadar güçlü değil ama sağlam tutuyor.
 
@@ -87,7 +98,7 @@ Birkaç pazaryerindeki ilanlarda skatezler hakkında olumsuz yorumlar gördüm. 
 
 Gelelim birçok kişinin önemsediği bir diğer konuya.
 
-Açık konuşayım: Malzemesi çok basit ve kalitesiz hissettiriyor. Standart ABS plastik. Kimi zaman fare tekerleğini hızlı çevirince bir yere sürtüyormuş gibi bir durum var. Belki bendeki sorunludur (veya orijinal hali mi böyle acaba? bilmiyorum ki).
+Açık konuşayım: Malzemesi çok basit ve kalitesiz hissettiriyor. Standart ABS plastik. Kimi zaman fare tekerleğini hızlı çevirince bir yere sürtüyormuş gibi bir durum var. Belki bendeki sorunludur (veya orijinal hali mi böyle acaba? bilemedim).
 
 Çok bir beklentiniz olmasın. En nihayetinde uygun fiyatlı kablosuz fare. Ne kadar ekmek o kadar köfte.
 
