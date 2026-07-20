@@ -37,7 +37,7 @@ Fare tercihinde en önemli özellik sensördür. Bilgisayarın ve/veya telefonun
 
 ___{{page.editdate}} ekleme__: Resmi satıcı [burada](https://www.hepsiburada.com/claw-s-rajin-blaze-cift-modlu-kablosuz-12000-dpi-rgb-sarj-standli-makro-yazilimli-kablosuz-gaming-mouse-siyah-2-4-ghz-kablosuz-bluetooth-pm-HBC0000B1UDUY) faredeki sensörün ```Instant A825``` olduğunu belirtmiş. Daha önce PAW 3311 olduğu varsayımı üzerinden aşağıdaki tabloyu oluşturmuştum. Instant A825'i de tabloya ekliyorum._
 
-![a825](/assets/img/2026-07-14-Claw's_Rajin_Blaze_12000_DPI_Mouse_Değerlendirme_&_İnceleme-sensor-a825.png)
+![a825](/blog/assets/img/2026-07-14-Claw's_Rajin_Blaze_12000_DPI_Mouse_Değerlendirme_&_İnceleme-sensor-a825.png)
 
 Şöyle karşılaştırmasını da ekleyeyim fikir verir belki:
 
